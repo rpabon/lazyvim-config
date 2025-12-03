@@ -7,8 +7,8 @@ return {
     },
   },
 
+  -- Diagnostics
   {
-    -- Diagnostics
     "folke/trouble.nvim",
     opts = {
       focus = true,
@@ -16,6 +16,30 @@ return {
       keys = {
         ["<cr>"] = "jump_close",
       },
+    },
+  },
+
+  -- Extra linters
+  {
+    "mfussenegger/nvim-lint",
+    event = "VeryLazy",
+    opts = {
+      linters_by_ft = {
+        ["*"] = { "cspell" },
+      },
+    },
+  },
+
+  -- Treesitter context (keeps current scope at the top)
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    opts = {
+      enable = true,
+      max_lines = 0,
+      trim_scope = "outer", -- Trim outer context if it exceeds the window
+      mode = "cursor", -- Line used to calculate context (cursor or topline)
+      separator = nil, -- Separator between context and content (nil for none)
     },
   },
 
@@ -37,17 +61,17 @@ return {
   },
 
   -- Cursor movement
-  {
-    "chrisgrieser/nvim-spider",
-    config = function()
-      -- No additional configuration is required by default
-      -- You can map Spider motions as needed
-      vim.keymap.set({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
-      vim.keymap.set({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
-      vim.keymap.set({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")
-      vim.keymap.set({ "n", "o", "x" }, "ge", "<cmd>lua require('spider').motion('ge')<CR>")
-    end,
-  },
+  -- {
+  --   "chrisgrieser/nvim-spider",
+  --   config = function()
+  --     -- No additional configuration is required by default
+  --     -- You can map Spider motions as needed
+  --     vim.keymap.set({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
+  --     vim.keymap.set({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
+  --     vim.keymap.set({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")
+  --     vim.keymap.set({ "n", "o", "x" }, "ge", "<cmd>lua require('spider').motion('ge')<CR>")
+  --   end,
+  -- },
 
   -- Git line blame
   {
@@ -152,16 +176,34 @@ return {
     enabled = true,
     lazy = false,
     init = function()
-      -- The following options are recommended when layout == "float"
       vim.opt.wrap = false
-      vim.opt.sidescrolloff = 36 -- Set a large value
+      vim.opt.sidescrolloff = 36
 
-      --- Put your configuration here
       vim.g.neominimap = {
         auto_enable = true,
+        diagnostic = {
+          enabled = true,
+          mode = "icon",
+          icon = {
+            ERROR = "󰅚 ",
+            WARN = "󰀪 ",
+            INFO = " ",
+            HINT = "󰌶 ",
+          },
+        },
+        git = {
+          enabled = true,
+          mode = "line",
+        },
       }
     end,
   },
+
+  -- Absolute and relative column numbers
+  -- {
+  --   "shrynx/line-numbers.nvim",
+  --   opts = {},
+  -- },
 
   -- Noice
   -- {
